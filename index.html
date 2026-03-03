@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List</title>
+</head>
+<body>
+  <div id="todolist-wrapper">
+    <p class="todolist-text no-select" id="todolist-title">To-Do List</p>
+
+    <div class="no-select" id="todolist-container">
+      <div id="todolist-task-list"></div>
+
+      <i class="fa-solid fa-plus" id="addBtn"></i>
+      <audio id="click" src="Sounds/click.mp3" preload="metadata"></audio>
+    </div>
+
+    <p class="todolist-text no-select" id="todolist-tracker">Task Completed: n/m</p>
+  </div>
+
+  <!-- Storage Area -->
+  <Template id="todolist-task-template">
+    <div class="todolist-task">
+      <input type="checkbox" name="checkbox" class="no-select" id="checkbox">
+      <label for="checkbox" class="no-select"></label>
+      <br>
+    </div>
+  </Template>
+
+  <script src="script.js"></script>
+</body>
+</html>
