@@ -43,7 +43,7 @@ body {
 }
 
 #input-area {
-  background-color: hsl(0, 0%, 80%);
+  background-color: hsl(0, 0%, 90%);
   border-radius: 2rem;
   display: flex;
   justify-content: space-between;
@@ -81,6 +81,7 @@ body {
 }
 
 .task-item {
+  position: relative;
   padding: 1rem 0 0 1rem;
 }
 
@@ -90,4 +91,15 @@ body {
 
 .task-item.checked {
   text-decoration: line-through;
+}
+
+.fa-x {
+  position: absolute;
+  right: 0%;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.fa-x:hover {
+  color: hsl(0, 0%, 10%);
 }

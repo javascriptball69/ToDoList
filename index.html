@@ -16,7 +16,7 @@
       <i class="fa-solid fa-clipboard no-select"></i>
     </div>
     <div id="input-area" class="no-select">
-      <input type="text" id="input-task" class="no-select" placeholder="Enter Task">
+      <input type="text" id="input-task" class="no-select" placeholder="Enter Task" autocomplete="off">
       <button type="button" id="add-btn" class="no-select">Add</button>
       <audio src="Sounds/click.mp3" preload="metadata" id="click"></audio>
     </div>
@@ -30,6 +30,7 @@
   <template id="task-template">
     <li class="task-item no-select">
       <label><input type="checkbox"></label>
+      <i class="fa-solid fa-x"></i>
     </li>
   </template>
 

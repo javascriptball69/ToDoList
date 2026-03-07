@@ -11,6 +11,9 @@ function saveTodolistState() {
   localStorage.setItem("todayTodolist", JSON.stringify(todayTodolist));
 }
 
+// Reset state (Copy and paste into console):
+// localStorage.setItem("todayTodolist", JSON.stringify());
+
 function loadTodolistState() {
   try {
     return JSON.parse(localStorage.getItem("todayTodolist"));
@@ -37,6 +40,12 @@ function loadTodolistTask() {
   if (todayTodolist.taskSnapshot.length !== 0) taskContainer.innerHTML = todayTodolist.taskSnapshot;
 }
 
+function saveTaskSnapshot() {
+  const currentTaskSnapshot = taskContainer.innerHTML;
+  todayTodolist.taskSnapshot = currentTaskSnapshot;
+  saveTodolistState();
+}
+
 function addTask() {
   const text = inputTask.value.trim();
   if (!text || listNumber > MAX_LIST_AMOUNT) return;
@@ -46,10 +55,7 @@ function addTask() {
   task.querySelector("label").appendChild(document.createTextNode(" " + text));
   taskContainer.appendChild(task);
 
-  const currentTaskSnapshot = taskContainer.innerHTML;
-  todayTodolist.taskSnapshot = currentTaskSnapshot;
-  saveTodolistState();
-
+  saveTaskSnapshot();
   inputTask.value = '';
   listNumber++;
 }
@@ -70,8 +76,12 @@ document.addEventListener("keydown", (event) => {
 taskContainer.addEventListener("click", (event) => {
   click.play();
   const element = event.target;
+  console.log(element.tagName);
   if (element.tagName === "LABEL") {
     element.parentElement.classList.toggle("checked");
+  } else if (element.tagName === "I") {
+    element.parentElement.remove();
+    saveTaskSnapshot();
   }
 });
 
