@@ -74,14 +74,12 @@ document.addEventListener("keydown", (event) => {
 });
 
 taskContainer.addEventListener("click", (event) => {
-  click.play();
   const element = event.target;
-  console.log(element.tagName);
-  if (element.tagName === "LABEL") {
-    element.parentElement.classList.toggle("checked");
-  } else if (element.tagName === "INPUT") {
-    element.parentElement.parentElement.classList.toggle("checked");
+  if (element.tagName === "INPUT") {
+    click.play();
+    element.closest(".task-item").classList.toggle("checked");
   } else if (element.tagName === "I") {
+    click.play();
     element.parentElement.remove();
     saveTaskSnapshot();
   }
