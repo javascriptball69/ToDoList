@@ -5,7 +5,7 @@ const taskContainer = document.querySelector("#task-container");
 const click = document.querySelector("#click");
 
 let listNumber = 1;
-const MAX_LIST_AMOUNT = 10;
+const MAX_LIST_AMOUNT = 5;
 
 function saveTodolistState() {
   localStorage.setItem("todayTodolist", JSON.stringify(todayTodolist));
@@ -81,6 +81,7 @@ taskContainer.addEventListener("click", (event) => {
   } else if (element.tagName === "I") {
     click.play();
     element.parentElement.remove();
+    listNumber--;
     saveTaskSnapshot();
   }
 });
