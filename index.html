@@ -12,24 +12,24 @@
 <body>
   <div id="todolist-container">
     <div id="todolist-header">
-      <h1 id="todolist-title">To-Do List</h2>
-      <i class="fa-solid fa-clipboard"></i>
+      <h1 id="todolist-title" class="no-select">To-Do List</h2>
+      <i class="fa-solid fa-clipboard no-select"></i>
     </div>
-    <div id="input-area">
-      <input type="text" id="input-task" placeholder="Enter Task">
-      <button type="button" id="add-btn">Add</button>
+    <div id="input-area" class="no-select">
+      <input type="text" id="input-task" class="no-select" placeholder="Enter Task">
+      <button type="button" id="add-btn" class="no-select">Add</button>
       <audio src="Sounds/click.mp3" preload="metadata" id="click"></audio>
     </div>
     
-    <ul id="task-container">
+    <ul id="task-container" class="no-select">
       <!-- tasks will go here -->
     </ul>
   </div>
 
   <!-- Storage Area -->
   <template id="task-template">
-    <li class="task-item">
-      <label><input type="checkbox">Gooning</label>
+    <li class="task-item no-select">
+      <label><input type="checkbox"></label>
     </li>
   </template>
 
