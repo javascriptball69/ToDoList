@@ -32,3 +32,11 @@ document.addEventListener("keydown", (event) => {
     addTask();
   }
 });
+
+taskContainer.addEventListener("click", (event) => {
+  click.play();
+  const element = event.target;
+  if (element.tagName === "LABEL") {
+    element.parentElement.classList.toggle("checked");
+  }
+});

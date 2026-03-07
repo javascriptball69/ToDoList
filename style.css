@@ -81,5 +81,13 @@ body {
 }
 
 .task-item {
-  padding: 0 0 1rem 1rem;
+  padding: 1rem 0 0 1rem;
+}
+
+.task-item:first-child {
+  padding-top: 0;
+}
+
+.task-item.checked {
+  text-decoration: line-through;
 }
