@@ -10,6 +10,28 @@
   <title>To-Do List</title>
 </head>
 <body>
+  <div id="todolist-container">
+    <div id="todolist-header">
+      <h1 id="todolist-title">To-Do List</h2>
+      <i class="fa-solid fa-clipboard"></i>
+    </div>
+    <div id="input-area">
+      <input type="text" id="input-task" placeholder="Enter Task">
+      <button type="button" id="add-btn">Add</button>
+      <audio src="Sounds/click.mp3" preload="metadata" id="click"></audio>
+    </div>
+    
+    <ul id="task-container">
+      <!-- tasks will go here -->
+    </ul>
+  </div>
+
+  <!-- Storage Area -->
+  <template id="task-template">
+    <li class="task-item">
+      <label><input type="checkbox">Gooning</label>
+    </li>
+  </template>
 
   <script src="script.js"></script>
 </body>
