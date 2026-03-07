@@ -22,34 +22,29 @@ body {
   overflow: hidden;
 }
 
-#todolist-header {
-  display: flex;
-  text-align: left;
-}
-
-.fa-clipboard {
-  font-size: 2rem;
-  margin-left: 2rem;
+#todolist-title {
+  font-size: clamp(1rem, 2dvw 2rem);
+  text-align: center;
 }
 
 #todolist-container {
   background-color: hsl(0, 0%, 100%);
-  border-radius: 2rem;
+  border-radius: 4dvw;
   position: absolute;
-  top: 25%;
+  top: 5%;
   left: 50%;
   transform: translate(-50%);
-  padding: 2rem;
+  padding: 4dvw;
 }
 
 #input-area {
   background-color: hsl(0, 0%, 90%);
-  border-radius: 2rem;
+  border-radius: 4dvw;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-left: 1rem;
-  margin: 1rem 0;
+  padding-left: 1dvw;
+  margin: 1dvw 0;
 }
 
 #input-task {
@@ -57,17 +52,17 @@ body {
   border: none;
   outline: none;
   flex: 1;
-  padding: 1rem;
+  padding: 1dvw;
 }
 
 #add-btn {
   background-color: rgb(255, 150, 0);
   color: white;
   border: none;
-  border-radius: 3rem;
+  border-radius: 6dvw;
   outline: none;
-  padding: 1rem 3rem;
-  font-size: 1rem;
+  padding: 1dvw 3dvw;
+  font-size: clamp(1rem, 2dvw 2rem);
   font-weight: bold;
   cursor: pointer;
 }
@@ -82,7 +77,11 @@ body {
 
 .task-item {
   position: relative;
-  padding: 1rem 0 0 1rem;
+  padding: 1dvw 0 0 1dvw;
+}
+
+.task-item label {
+  font-size: clamp(1rem, 2dvw 2rem);
 }
 
 .task-item:first-child {
@@ -96,7 +95,7 @@ body {
 .fa-x {
   position: absolute;
   right: 0%;
-  font-size: 1rem;
+  font-size: clamp(1rem, 2dvw 2rem);
   cursor: pointer;
 }
 
