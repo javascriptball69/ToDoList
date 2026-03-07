@@ -79,6 +79,8 @@ taskContainer.addEventListener("click", (event) => {
   console.log(element.tagName);
   if (element.tagName === "LABEL") {
     element.parentElement.classList.toggle("checked");
+  } else if (element.tagName === "INPUT") {
+    element.parentElement.parentElement.classList.toggle("checked");
   } else if (element.tagName === "I") {
     element.parentElement.remove();
     saveTaskSnapshot();
