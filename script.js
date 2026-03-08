@@ -4,7 +4,6 @@ const taskTemplate = document.querySelector("#task-template");
 const taskContainer = document.querySelector("#task-container");
 const click = document.querySelector("#click");
 
-let listNumber = 1;
 const MAX_LIST_AMOUNT = 5;
 
 function saveTodolistState() {
@@ -28,36 +27,47 @@ let nowDate = new Date().toISOString().split("T")[0];
 
 if (!savedState || savedState.date !== nowDate) {
   todayTodolist = {
-    date : nowDate,
-    taskSnapshot : '',
+    date: nowDate,
+    tasks: [],
   }
 } else {
   todayTodolist = savedState;
 }
 
-function loadTodolistTask() {
-  // Check to see if its not empty
-  if (todayTodolist.taskSnapshot.length !== 0) taskContainer.innerHTML = todayTodolist.taskSnapshot;
+function saveTask() {
+  const tasks = [...taskContainer.querySelectorAll(".task-item")].map(task => ({
+    text: task.querySelector("label").innerText.trim(),
+    checked: task.classList.contains("checked"),
+  }));
+  todayTodolist.tasks = tasks;
+  saveTodolistState();
 }
 
-function saveTaskSnapshot() {
-  const currentTaskSnapshot = taskContainer.innerHTML;
-  todayTodolist.taskSnapshot = currentTaskSnapshot;
-  saveTodolistState();
+function createTask(text) {
+  const task = taskTemplate.content.cloneNode(true);
+  task.querySelector("label").appendChild(document.createTextNode(" " + text));
+  return task;
+}
+
+function loadTodolistTask() {
+  if (!todayTodolist.tasks) return;
+  taskContainer.innerHTML = '';
+  todayTodolist.tasks.forEach(taskObj => {
+    const task = createTask(taskObj.text);
+    if (taskObj.checked) task.querySelector(".task-item").classList.add("checked");
+    taskContainer.appendChild(task);
+  });
 }
 
 function addTask() {
   const text = inputTask.value.trim();
-  if (!text || listNumber > MAX_LIST_AMOUNT) return;
+  if (!text || todayTodolist.tasks.length >= MAX_LIST_AMOUNT) return;
 
-  const task = taskTemplate.content.cloneNode(true);
-  task.id = listNumber;
-  task.querySelector("label").appendChild(document.createTextNode(" " + text));
+  const task = createTask(text);
   taskContainer.appendChild(task);
-
-  saveTaskSnapshot();
+  
+  saveTask();
   inputTask.value = '';
-  listNumber++;
 }
 
 addBtn.addEventListener("click", () => {
@@ -81,8 +91,8 @@ taskContainer.addEventListener("click", (event) => {
   } else if (element.tagName === "I") {
     click.play();
     element.parentElement.remove();
-    listNumber--;
-    saveTaskSnapshot();
+    saveTask();
+    loadTodolistTask();
   }
 });
 
